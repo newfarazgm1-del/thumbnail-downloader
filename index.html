@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Thumbnail Downloader Pro</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #111, #333);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .card {
+            background: white;
+            color: black;
+            padding: 20px;
+            width: 90%;
+            max-width: 450px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: black;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #444;
+        }
+
+        img {
+            width: 100%;
+            margin-top: 15px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .links {
+            margin-top: 10px;
+            display: none;
+        }
+
+        .links a {
+            display: block;
+            margin: 5px 0;
+            color: blue;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>🎬 Thumbnail Downloader Pro</h2>
+
+    <input type="text" id="url" placeholder="Paste YouTube video link">
+
+    <button onclick="generate()">Get Thumbnail</button>
+
+    <img id="thumb">
+
+    <div class="links" id="links">
+        <a id="hd" download target="_blank">Download HD Thumbnail</a>
+        <a id="mq" download target="_blank">Download MQ Thumbnail</a>
+    </div>
+</div>
+
+<script>
+function getVideoID(url) {
+    let id = "";
+
+    if (url.includes("watch?v=")) {
+        id = url.split("watch?v=")[1].split("&")[0];
+    } 
+    else if (url.includes("youtu.be/")) {
+        id = url.split("youtu.be/")[1];
+    }
+
+    return id;
+}
+
+function generate() {
+    let url = document.getElementById("url").value;
+    let id = getVideoID(url);
+
+    if (!id) {
+        alert("Invalid YouTube link!");
+        return;
+    }
+
+    let hd = "https://img.youtube.com/vi/" + id + "/maxresdefault.jpg";
+    let mq = "https://img.youtube.com/vi/" + id + "/hqdefault.jpg";
+
+    let img = document.getElementById("thumb");
+    img.src = hd;
+    img.style.display = "block";
+
+    document.getElementById("links").style.display = "block";
+
+    document.getElementById("hd").href = hd;
+    document.getElementById("mq").href = mq;
+}
+</script>
+
+</body>
+</html>
